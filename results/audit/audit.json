@@ -1,0 +1,28 @@
+{
+  "n_docs": 5183,
+  "train": 809,
+  "test": 300,
+  "test_pairs": 339,
+  "test_singleton": 277,
+  "train_unique_texts": 807,
+  "test_unique_texts": 300,
+  "shared_test_query_ids_by_text": [
+    "870",
+    "1292"
+  ],
+  "train_positive_docs": 565,
+  "test_positive_docs": 283,
+  "shared_positive_docs": 181,
+  "queries_with_unseen_evidence_only": 104,
+  "cluster_sizes": {
+    "1": 205,
+    "2": 32,
+    "3": 9,
+    "4": 1
+  },
+  "clusters": 247,
+  "mean_title_tokens": 13.56550260466911,
+  "mean_abstract_tokens": 211.65579780050163,
+  "seed": 20261214,
+  "resamples": 10000
+}

@@ -1,0 +1,16 @@
+{
+  "setup": {
+    "md5": "5f7d1de60b170fc8027bb7898e2efca1",
+    "k1": 1.2,
+    "b": 0.75,
+    "grid": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "script_sha256": "b2919ee282b0314503729e2a67adc86851d942166e5b31f64905db3d509ac915"
+  },
+  "alpha": 0.25,
+  "python": "3.12.16",
+  "rule": "Maximize train nDCG@10, first grid value wins ties"
+}
