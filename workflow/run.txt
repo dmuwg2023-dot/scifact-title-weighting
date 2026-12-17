@@ -1,0 +1,81 @@
+Running -m unittest -v
+test_document_frequency_is_union_across_fields (test_extend.TestExtendedRetrieval.test_document_frequency_is_union_across_fields) ... ok
+test_empty_fields_and_unmatched_queries (test_extend.TestExtendedRetrieval.test_empty_fields_and_unmatched_queries) ... ok
+test_fusion_includes_candidates_before_cutoff (test_extend.TestExtendedRetrieval.test_fusion_includes_candidates_before_cutoff) ... ok
+test_shared_term_counts_once_before_saturation (test_extend.TestExtendedRetrieval.test_shared_term_counts_once_before_saturation) ... ok
+test_string_order_ties_and_short_lists (test_extend.TestExtendedRetrieval.test_string_order_ties_and_short_lists) ... ok
+test_beir_split (test_retrieval.Checks.test_beir_split) ... ok
+test_bm25_hand_calculation (test_retrieval.Checks.test_bm25_hand_calculation) ... ok
+test_end_to_end (test_retrieval.Checks.test_end_to_end) ... ok
+test_partial_recall_and_cutoff (test_retrieval.Checks.test_partial_recall_and_cutoff) ... ok
+test_rank_two (test_retrieval.Checks.test_rank_two) ... ok
+test_search (test_retrieval.Checks.test_search) ... ok
+test_transitive_clustering (test_retrieval.Checks.test_transitive_clustering) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.080s
+
+OK
+Running fetch_data.py
+Verified download scifact.zip
+Verified download nfcorpus.zip
+Running retrieval.py tune
+5183 documents, 809 queries. Building three BM25 indexes...
+method nDCG@10 Recall@10 MRR@10
+title 0.41262 0.51924 0.38877
+abstract 0.6547 0.77645 0.62112
+concat 0.66862 0.79046 0.63609
+weighted_0.25 0.66667 0.78088 0.63538
+weighted_0.50 0.64727 0.76413 0.61747
+weighted_0.75 0.55983 0.67015 0.53438
+Selected title weight: 0.25
+Saved to results/tune
+Running controls.py tune
+repeat_2 0.6727556039159388 0.7910795220436753 0.6414684992249887
+repeat_3 0.6711035277125478 0.7870622167284713 0.6405379951733474
+repeat_4 0.6706440623976933 0.7870622167284713 0.640098985618145
+Selected title copies: 2
+Running retrieval.py test
+5183 documents, 300 queries. Building three BM25 indexes...
+method nDCG@10 Recall@10 MRR@10
+title 0.41022 0.52083 0.38263
+abstract 0.64683 0.7715 0.61468
+concat 0.66046 0.78761 0.62697
+weighted_0.25 0.65555 0.7705 0.6241
+Saved to results/test
+Running controls.py test
+repeat_2 0.6689504432467276 0.7907777777777778 0.6356455026455027
+fixed_half 0.6408568471819472 0.7623333333333333 0.6092433862433863
+Running analyze.py
+{'n_docs': 5183, 'train': 809, 'test': 300, 'test_pairs': 339, 'test_singleton': 277, 'train_unique_texts': 807, 'test_unique_texts': 300, 'shared_test_query_ids_by_text': ['870', '1292'], 'train_positive_docs': 565, 'test_positive_docs': 283, 'shared_positive_docs': 181, 'queries_with_unseen_evidence_only': 104, 'cluster_sizes': {1: 205, 2: 32, 3: 9, 4: 1}, 'clusters': 247, 'mean_title_tokens': np.float64(13.56550260466911), 'mean_abstract_tokens': np.float64(211.65579780050163), 'seed': 20261214, 'resamples': 10000}
+All per-query and aggregate checks passed.
+Running depth.py
+Full ranking agrees with recorded top ten for all three methods and all queries.
+Running examples.py
+Example scores saved for three fixed queries.
+Running extend.py tune
+fusion: selected 0.32, train nDCG@10=0.66922604
+bm25f: selected 3, train nDCG@10=0.67391438
+Running extend.py test
+concat 300 0.6604641499925745 0.7876111111111112 0.6269695767195768
+weighted_0.25 300 0.6555545666170058 0.7705 0.6240992063492063
+weighted_0.32 300 0.6601521348436296 0.7706666666666666 0.6311018518518519
+repeat_2 300 0.6689504432467276 0.7907777777777778 0.6356455026455027
+bm25f_3 300 0.6723308033280325 0.7901111111111111 0.6410198412698412
+Running extended_checks.py
+Verified 5 methods on 300 test queries.
+Running transfer.py
+concat 323 0.3064957352330745 0.14914998643489022 0.5150830507641653
+weighted_0.25 323 0.3111080043041236 0.15316955647526848 0.5185918226939898
+weighted_0.32 323 0.31090550925543076 0.15269436353388072 0.5166900093370682
+repeat_2 323 0.3056572657695922 0.1478954104896194 0.5109894835127033
+bm25f_3 323 0.3066231713088715 0.1482767429766215 0.512312644355988
+Running graded_check.py
+Verified 1615 binary records and 5 summaries.
+concat 323 0.30693500314224603 concat 0.0 0.0 0.0
+weighted_0.25 323 0.31137716848660457 concat 0.0044421653443584876 -0.000995350346775664 0.009926566380264646
+weighted_0.32 323 0.3109590976431173 concat 0.004024094500871255 -0.0019479927382807748 0.010136829849578846
+repeat_2 323 0.3058225082662769 concat -0.0011124948759691884 -0.004835530614468641 0.002442253276236441
+bm25f_3 323 0.3073949640570178 concat 0.0004599609147717742 -0.003925898487730293 0.004770421986554548
+Running plot.py
+Running plot_comparison.py
